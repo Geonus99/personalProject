@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>커뮤니티 시스템</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            padding-top: 70px;
+            background-color: #f5f6f8;
+            }
+            .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;              /* 아이콘-텍스트 거리 */
+            text-decoration: none;
+            }
+
+            .brand-logo img {
+                height: 42px;
+            }
+
+            .brand-logo span {
+                font-size: 22px;
+                font-weight: 600;
+                letter-spacing: -0.3px;
+            }
+
+            /* 스타트업 느낌 hover */
+            .brand-logo:hover {
+                opacity: 0.85;
+            }
+
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+    <div class="container">
+
+        <!-- 로고 -->
+        <a class="navbar-brand brand-logo" href="/">
+            <img src="{{ url_for('static', filename='logo/communa_logo.svg') }}">
+            <span>Communa</span>
+        </a>
+
+        <!-- 모바일 토글 -->
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <!-- 왼쪽 메뉴 -->
+            <ul class="navbar-nav me-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/">홈</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/board">게시판</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/chat">랜덤채팅</a>
+                </li>
+
+            </ul>
+
+            <!-- 오른쪽 메뉴 -->
+            <ul class="navbar-nav">
+
+                {% if session.get('user_id') %}
+
+                    <li class="nav-item">
+                        <span class="nav-link text-white">
+                            <b>{{ session['user_name'] }}</b>님
+                        </span>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/mypage">마이페이지</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/logout">로그아웃</a>
+                    </li>
+
+                {% else %}
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/login">로그인</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/join">회원가입</a>
+                    </li>
+
+                {% endif %}
+
+            </ul>
+
+        </div>
+    </div>
+</nav>
+
+<!-- 본문 -->
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
